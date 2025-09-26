@@ -1,0 +1,10 @@
+[2025-09-25 19:38:23] [INFO] Logger initialized successfully
+[2025-09-25 19:38:23] [DEBUG] existingHotReload is nil
+[2025-09-25 19:38:23] [INFO] Checking for hot reload C++ backend...
+[2025-09-25 19:38:23] [INFO] Mods.HotReload exists
+[2025-09-25 19:38:23] [ERROR] Mods.HotReload.Enable (C++) is not available
+[2025-09-25 19:43:12] [INFO] Logger initialized successfully
+[2025-09-25 19:43:12] [DEBUG] existingHotReload is nil
+[2025-09-25 19:43:12] [INFO] Checking for hot reload C++ backend...
+[2025-09-25 19:43:12] [INFO] Mods.HotReload exists
+[2025-09-25 19:43:12] [ERROR] Mods.HotReload.Enable (C++) is not available
