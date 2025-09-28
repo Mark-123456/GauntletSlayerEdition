@@ -13,13 +13,13 @@ Mods.hook:set(MOD_NAME, "require", function(orig, path, ...)
     
     if path == "gameobjects/spawners/spawner_beam" and result then
 
-        local BEAM_DAMAGE = 8 -- 20 is base
+        local BEAM_DAMAGE = 5 -- 20 is base
         if result.abilities.beam_event_data.damage_amount then
             result.abilities.beam_event_data.damage_amount = BEAM_DAMAGE
         end
 
         if result.abilities.beam_event_data.length_max then
-            result.abilities.beam_event_data.length_max = 15 -- 30 is base
+            result.abilities.beam_event_data.length_max = 10 -- 30 is base
         end
         
         result.on_entity_registered = function(unit)
@@ -29,7 +29,7 @@ Mods.hook:set(MOD_NAME, "require", function(orig, path, ...)
                 }
                 EntityAux.queue_command_master(unit, "ability", "execute_ability", command)
             end
-            Game.scheduler:repeat_action(5, function()  -- 10 is base
+            Game.scheduler:repeat_action(8, function()  -- 10 is base
                 if EntityAux.owned(unit) and DamageReceiverComponent.is_alive(unit) and EntityAux.is_alive_entity(unit) then
                     local command = {
                         ability_name = "beam",
@@ -48,13 +48,13 @@ Mods.hook:set(MOD_NAME, "require", function(orig, path, ...)
                 }
                 EntityAux.queue_command_master(unit, "ability", "execute_ability", command)
             end
-            Game.scheduler:repeat_action(5, function()  -- 10 is base
+            Game.scheduler:repeat_action(10, function()  -- 10 is base
                 if EntityAux.owned(unit) and DamageReceiverComponent.is_alive(unit) and EntityAux.is_alive_entity(unit) then
                     local command = TempTableFactory:get_map("ability_name", "effects")
                     EntityAux.queue_command_master(unit, "ability", "execute_ability", command)
                 end
             end)
-            Game.scheduler:repeat_action(5, function()  -- 10 is base
+            Game.scheduler:repeat_action(15, function()  -- 10 is base
                 if EntityAux.owned(unit) and DamageReceiverComponent.is_alive(unit) and EntityAux.is_alive_entity(unit) then
                     local time_in_seconds = 2
                     Game.scheduler:delay_action(time_in_seconds, function()
@@ -76,7 +76,7 @@ Mods.hook:set(MOD_NAME, "require", function(orig, path, ...)
                 }
                 EntityAux.queue_command_master(unit, "ability", "execute_ability", command)
             end
-            Game.scheduler:repeat_action(6, function()  -- 8 is base
+            Game.scheduler:repeat_action(8, function()  -- 8 is base
                 if EntityAux.owned(unit) and DamageReceiverComponent.is_alive(unit) and EntityAux.is_alive_entity(unit) then
                     local command = {
                         ability_name = "freeze_nova",
@@ -88,11 +88,11 @@ Mods.hook:set(MOD_NAME, "require", function(orig, path, ...)
     end
     -- ==========================================================================================================
     if path == "gameobjects/spawners/spawner_mortar" and result then
-        result.ability_selection.mortar_mine.cooldown = 4  -- 8 is base
+        result.ability_selection.mortar_mine.cooldown = 8  -- 8 is base
     end
     -- ==========================================================================================================
     if path == "gameobjects/spawners/spawner_poison_launcher" and result then
-        result.ability_selection.gas_projectile.cooldown = 4  -- 8 is base
+        result.ability_selection.gas_projectile.cooldown = 8  -- 8 is base
     end
     -- ==========================================================================================================
     if path == "gameobjects/spawners/spawner_twister" and result then
@@ -103,7 +103,7 @@ Mods.hook:set(MOD_NAME, "require", function(orig, path, ...)
                 }
                 EntityAux.queue_command_master(unit, "ability", "execute_ability", command)
             end
-            Game.scheduler:repeat_action(8, function()  -- 6 is base
+            Game.scheduler:repeat_action(10, function()  -- 6 is base
                 if EntityAux.owned(unit) and DamageReceiverComponent.is_alive(unit) and EntityAux.is_alive_entity(unit) then
                     local command = {
                         ability_name = "summon_twister",

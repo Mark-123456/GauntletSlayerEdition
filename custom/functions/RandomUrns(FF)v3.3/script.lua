@@ -44,6 +44,8 @@ Mods.hook:set(MOD_NAME, "require", function(orig, path, ...)
                     local drops = {
                         "gameobjects/carry/carry_barrel_lava",
                         "gameobjects/potions/potion_blue",
+			"gameobjects/potions/potion_blue",
+			"gameobjects/potions/potion_blue",
                         "gameobjects/carry/elemental_haste",
                         "gameobjects/carry/elemental_heal",
                     }
@@ -64,18 +66,10 @@ Mods.hook:set(MOD_NAME, "require", function(orig, path, ...)
                     "gameobjects/keys/small", -- Keep chance low
                     -- ==============================
                     "gameobjects/gold/pile_small", -- 1
-                    "gameobjects/gold/pile_small", -- 2
-                    "gameobjects/gold/pile_small", -- 3
-                    "gameobjects/gold/pile_small", -- 4
-                    "gameobjects/gold/pile_small", -- 5
-                    "gameobjects/gold/pile_small", -- 6
-                    "gameobjects/gold/pile_small", -- 7
+
                     -- ==============================
                     "gameobjects/gold/pile_medium", -- 1
-                    "gameobjects/gold/pile_medium", -- 2
-                    "gameobjects/gold/pile_medium", -- 3
-                    "gameobjects/gold/pile_medium", -- 4
-                    "gameobjects/gold/pile_medium", -- 5
+
                     -- ==============================
                     "gameobjects/gold/pile_large", -- 1
                     "gameobjects/gold/pile_large", -- 2
@@ -112,6 +106,9 @@ Mods.hook:set(MOD_NAME, "require", function(orig, path, ...)
                 "gameobjects/potions/potion_blue",
                 "gameobjects/carry/elemental_haste",
                 "gameobjects/carry/elemental_heal",
+		"gameobjects/potions/potion_blue",
+		"gameobjects/potions/potion_blue",
+		"gameobjects/potions/potion_blue",
             }
             local entity_spawner = FlowCallbacks.state_game.entity_spawner
             local drop = drops[math.random(#drops)]
