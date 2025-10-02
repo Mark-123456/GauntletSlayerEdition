@@ -1,0 +1,38 @@
+# Git ignore for GauntletSlayerEdition
+
+# Editor and OS
+.vscode/
+Thumbs.db
+.DS_Store
+Desktop.ini
+
+# Logs
+logs/
+*.log
+
+# Lua
+*.luac
+__pycache__/
+
+# Mac/Windows temp files
+*.swp
+*~
+
+# Package managers
+node_modules/
+
+# Git LFS lockfile
+.gitattributes
+
+# Ignore build artifacts
+build/
+dist/
+
+# IDE files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Avoid committing personal debug/config
+custom/config.ini
