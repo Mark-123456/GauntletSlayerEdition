@@ -5,6 +5,39 @@
 --io.write("Loading bootstrap...")
 print("[Framework] Bootstrap - Loading...")
 
+-- Debug: read DebugEnabled flag from custom/config.ini (safe, minimal parser)
+local function read_debug_flag()
+    local ini_path = mod_directory .. "/config.ini"
+    local f = io.open(ini_path, "r")
+    if not f then return false end
+    for line in f:lines() do
+        -- strip whitespace
+        local s = line:gsub("^%s*(.-)%s*$", "%1")
+        -- skip comments and empty
+        if s ~= "" and s:sub(1,1) ~= ";" and s:sub(1,1) ~= "#" and s:sub(1,2) ~= "--" then
+            local k, v = s:match("^(%w+)%s*=%s*(.*)$")
+            if k and k:lower() == "debugenabled" then
+                v = v:lower()
+                f:close()
+                return v == "1" or v == "true" or v == "yes"
+            end
+        end
+    end
+    f:close()
+    return false
+end
+
+local DEBUG_ENABLED = read_debug_flag()
+if DEBUG_ENABLED then
+    local ok, mobdebug = pcall(require, "mobdebug")
+    if ok and mobdebug and mobdebug.start then
+        -- connect to debugger; default ZeroBrane port is 8172
+        mobdebug.start("127.0.0.1", 8172)
+        print("[Framework] mobdebug started")
+    else
+        print("[Framework] mobdebug not found or incompatible")
+    end
+end
 -- Define EMPTY_FUNC (required by hooks.lua)
 _G.EMPTY_FUNC = function(...) end
 

@@ -1,0 +1,13 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Attach to Game Process",
+            "type": "lua", 
+            "request": "attach",
+            "processId": "${command:pickProcess}",
+            "sourceMaps": true,
+            "path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Gauntlet\\"
+        }
+    ]
+}

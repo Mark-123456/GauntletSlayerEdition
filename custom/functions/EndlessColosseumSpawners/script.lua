@@ -21,7 +21,7 @@ local spawner_abilities = {} -- Track which ability each spawner uses
 local monster_spawn_threshold = 2 -- Number of natural ability uses before triggering monster spawn
 
 -- Difficulty config: set to "low", "medium", or "high". Adjust this at the top of the file.
-local DIFFICULTY = "medium"
+local DIFFICULTY = "low" -- "low", "medium", "high"
 
 -- Dice and probability settings per difficulty (DnD-style die)
 local DIFFICULTY_DICE = {
@@ -235,7 +235,7 @@ local ENDLESS_SPAWNERS_TO_REPLACE = {
 	["spawner_caves_grunt"] = true,
 	["spawner_caves_grunt_t1"] = true,
 	["spawner_caves_orc"] = true,
-	["spawner_crypt_mummy"] = true,
+	["spawner_crypt_mummy"] = false,
 	["spawner_crypt_mummy_t1"] = true,
 	["spawner_crypt_skeleton"] = true,
 	["spawner_crypt_skeleton_t1"] = true,

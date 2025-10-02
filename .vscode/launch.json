@@ -1,0 +1,20 @@
+
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "address": "127.0.0.1:8172",
+            "name": "Attach to Gauntlet Lua (mobdebug)",
+            "request": "attach",
+            "stopOnEntry": false,
+            "type": "lua",
+            "preLaunchTask": "Launch Game" 
+        },
+        {
+            "name": "Attach to Game Process",
+            "type": "lua",
+            "request": "attach",
+            "processId": "${command:pickProcess}"
+        }
+    ]
+}

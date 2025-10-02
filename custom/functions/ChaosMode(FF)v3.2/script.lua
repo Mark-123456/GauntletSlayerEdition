@@ -53,10 +53,10 @@ Mods.hook:set(MOD_NAME, "require", function(orig, path, ...)
             print("[" .. MOD_NAME .. "] require('lua/settings/encounter_settings') returned (partial): " .. serialize(result, 0, 3))
             if type(result) == "table" then
                 if result[2] ~= nil then
-                    print("[" .. MOD_NAME .. "] result[2] = " .. serialize(result[2], 0, 2))
+                  --  print("[" .. MOD_NAME .. "] result[2] = " .. serialize(result[2], 0, 2))
                 end
                 if result[3] ~= nil then
-                    print("[" .. MOD_NAME .. "] result[3] = " .. serialize(result[3], 0, 2))
+                 --   print("[" .. MOD_NAME .. "] result[3] = " .. serialize(result[3], 0, 2))
                 end
                 if result[4] ~= nil then
                     local keys = {}
@@ -64,7 +64,7 @@ Mods.hook:set(MOD_NAME, "require", function(orig, path, ...)
                         table.insert(keys, tostring(k))
                         if #keys >= 50 then break end
                     end
-                    print("[" .. MOD_NAME .. "] result[4] env keys (first up to 50): " .. table.concat(keys, ", "))
+                   -- print("[" .. MOD_NAME .. "] result[4] env keys (first up to 50): " .. table.concat(keys, ", "))
                 end
             end
         end)
@@ -88,7 +88,7 @@ Mods.hook:set(MOD_NAME, "require", function(orig, path, ...)
                         -- Set max for spawner_ghost to 1 in all relevant groups
                         if group.enemy_infos then
                             for _, enemy_info in ipairs(group.enemy_infos) do
-                                print("enemy_info: " .. tostring(enemy_info.unit_path))
+                              --  print("enemy_info: " .. tostring(enemy_info.unit_path))
                                 if enemy_info.unit_path == "spawner_ghost" and enemy_info.max then
                                     for k in pairs(enemy_info.max) do
                                         enemy_info.max[k] = 1

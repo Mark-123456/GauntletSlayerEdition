@@ -16,10 +16,12 @@ Mods.hook:set(MOD_NAME, "require", function(orig, path, ...)
         local BEAM_DAMAGE = 5 -- 20 is base
         if result.abilities.beam_event_data.damage_amount then
             result.abilities.beam_event_data.damage_amount = BEAM_DAMAGE
+            print("[" .. MOD_NAME .. "] Beam Damage adjusted.")
         end
 
         if result.abilities.beam_event_data.length_max then
             result.abilities.beam_event_data.length_max = 10 -- 30 is base
+            print("[" .. MOD_NAME .. "] Beam Length adjusted.")
         end
         
         result.on_entity_registered = function(unit)
